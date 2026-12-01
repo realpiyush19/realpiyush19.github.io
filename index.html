@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piyush Kumar | B.Tech CSE Portfolio</title>
+  <meta name="description" content="Portfolio of Piyush Kumar, a first-year B.Tech Computer Science student." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Fraunces', 'serif'], script: ['Caveat', 'cursive'] },
+          colors: { ink: '#12080f', panel: '#1b0f19', line: '#3a2133', rose: '#ff7eb6', blush: '#ffc2dc', peach: '#ffd9c7', mist: '#d8c4d0', sky: '#cfe9ff' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #12080f; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* soft light blobs */
+    .glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; }
+
+    /* floating hearts and stars (very soft) */
+    #hearts { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .fheart { position: absolute; bottom: -60px; opacity: 0; animation: rise linear infinite; }
+    @keyframes rise {
+      0%   { transform: translateY(0) translateX(0) rotate(-8deg); opacity: 0; }
+      10%  { opacity: var(--o, .16); }
+      50%  { transform: translateY(-55vh) translateX(22px) rotate(8deg); }
+      90%  { opacity: var(--o, .16); }
+      100% { transform: translateY(-115vh) translateX(-18px) rotate(-6deg); opacity: 0; }
+    }
+
+    /* twinkling sparkles */
+    .spark { position: absolute; width: 4px; height: 4px; border-radius: 9999px; background: #ffd9c7; box-shadow: 0 0 10px 2px rgba(255,194,220,.8); animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.2); } }
+
+    /* hero heart */
+    .beat { animation: beat 3.2s ease-in-out infinite; transform-origin: center; }
+    @keyframes beat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.04); } 24% { transform: scale(1); } 36% { transform: scale(1.03); } 48% { transform: scale(1); } }
+    .hero-heart { filter: drop-shadow(0 0 40px rgba(255,126,182,.45)); }
+    .bob { animation: bob 6s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        /* ===== PROJECT COLOUR PALETTES =====
+       Every project gets its own colours. Add class "pj-xxx" to the card AND its popup.
+       Ready for future projects: pj-orange, pj-magenta, pj-teal, pj-grey, pj-gold, pj-lime */
+    .pj-violet{--a:#c0adff;--a2:#ffd98a;--rgb:192,173,255}
+    .pj-orange{--a:#ffa066;--a2:#ffd6a8;--rgb:255,160,102}
+    .pj-magenta{--a:#ff6fd0;--a2:#c58bff;--rgb:255,111,208}
+    .pj-teal{--a:#5fe3d0;--a2:#9bd0ff;--rgb:95,227,208}
+    .pj-grey{--a:#c9ced6;--a2:#9fb0c8;--rgb:201,206,214}
+    .pj-gold{--a:#ffd36b;--a2:#ff9f6b;--rgb:255,211,107}
+    .pj-lime{--a:#b6ee6a;--a2:#7be0c0;--rgb:182,238,106}
+    .pj-a{color:var(--a)}
+    .pj-grad{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .pj-chip{display:inline-block;padding:.25rem .75rem;border-radius:999px;font-size:.75rem;color:var(--a);border:1px solid rgba(var(--rgb),.3);background:rgba(var(--rgb),.1)}
+    .pj-tile{border-radius:1rem;border:1px solid rgba(var(--rgb),.25);background:rgba(var(--rgb),.07);padding:.75rem;text-align:center}
+    .pj-icon{color:var(--a);background:rgba(var(--rgb),.12)}
+    .pj-modal{border:1px solid rgba(var(--rgb),.28);box-shadow:0 25px 60px -15px rgba(var(--rgb),.25)}
+    .pj-btn{background:linear-gradient(90deg,var(--a),var(--a2));color:#14101f;font-weight:600;transition:box-shadow .2s,transform .2s}
+    .pj-btn:hover{box-shadow:0 10px 26px -6px rgba(var(--rgb),.55);transform:translateY(-2px)}
+    article.pj-violet:hover{border-color:rgba(var(--rgb),.45)}
+    .pink-text { background: linear-gradient(90deg, #ffc2dc, #ff7eb6 55%, #ffd9c7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .sky-text { background: linear-gradient(90deg, #cfe9ff, #ffc2dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .card { position: relative; background: linear-gradient(180deg, rgba(255,194,220,.06), rgba(255,194,220,.02)); border: 1px solid rgba(255,194,220,.14); backdrop-filter: blur(6px); transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease; }
+    .card:hover { transform: translateY(-6px); border-color: rgba(255,126,182,.55); box-shadow: 0 24px 60px -24px rgba(255,126,182,.4); }
+    .card .corner-heart { position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; color: #ff7eb6; opacity: .3; transition: opacity .3s, transform .3s; }
+    .card:hover .corner-heart { opacity: .8; transform: scale(1.2) rotate(8deg); }
+
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 5px; height: 5px; border-radius: 9999px; background: #ff7eb6; transform: translateX(-50%) scale(0); transition: transform .3s; box-shadow: 0 0 8px #ff7eb6; }
+    .nav-link:hover::after, .nav-link.active::after { transform: translateX(-50%) scale(1); }
+
+    #cursorGlow { position: fixed; top: 0; left: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 9999px; background: radial-gradient(circle, rgba(255,126,182,.16), transparent 65%); pointer-events: none; z-index: 2; transition: transform .15s ease-out; }
+
+    .divider { display: flex; align-items: center; gap: 14px; color: #ff7eb6; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,194,220,.3), transparent); }
+
+    ::selection { background: rgba(255,126,182,.4); color: #fff; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #12080f; }
+    ::-webkit-scrollbar-thumb { background: #4a2a40; border-radius: 8px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } #hearts, #cursorGlow { display: none; } }
+  </style>
+</head>
+<body class="font-sans text-mist antialiased">
+
+  <!-- Heart symbol (reused everywhere) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+      <clipPath id="heartClip"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></clipPath>
+      <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
+      <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffd9c7"/><stop offset=".45" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff7eb6"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="hearts" aria-hidden="true"></div>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- NAV (floating pill) -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-3xl mx-auto h-14 px-5 flex items-center justify-between rounded-full border border-blush/15 bg-ink/60 backdrop-blur-xl shadow-lg shadow-rose/10">
+      <a href="#home" class="font-serif font-bold text-white text-lg">Piyush Kumar</a>
+      <ul class="hidden md:flex items-center gap-7 text-sm">
+        <li><a href="#about" class="nav-link hover:text-white transition">About</a></li>
+        <li><a href="#skills" class="nav-link hover:text-white transition">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-white transition">Projects</a></li>
+        <li><a href="#contact" class="nav-link hover:text-white transition">Contact</a></li>
+      </ul>
+      <a href="#contact" class="hidden md:inline-block text-sm font-medium px-4 py-1.5 rounded-full bg-gradient-to-r from-blush to-rose text-ink hover:shadow-lg hover:shadow-rose/40 transition">Say hi</a>
+      <button id="menuBtn" class="md:hidden text-white p-1" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden max-w-3xl mx-auto mt-2 rounded-3xl border border-blush/15 bg-ink/90 backdrop-blur-xl">
+      <ul class="px-6 py-4 space-y-4 text-sm">
+        <li><a href="#about" class="block hover:text-white">About</a></li>
+        <li><a href="#skills" class="block hover:text-white">Skills</a></li>
+        <li><a href="#projects" class="block hover:text-white">Projects</a></li>
+        <li><a href="#contact" class="block hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16">
+      <div class="glow w-[30rem] h-[30rem] bg-rose/25 -top-20 -left-32"></div>
+      <div class="glow w-[26rem] h-[26rem] bg-peach/15 bottom-0 right-0"></div>
+      <span class="spark" style="top:22%;left:48%"></span>
+      <span class="spark" style="top:70%;left:12%;animation-delay:-1s"></span>
+      <span class="spark" style="top:30%;right:8%;animation-delay:-2s"></span>
+      <span class="spark" style="top:82%;right:40%;animation-delay:-.5s"></span>
+
+      <div class="relative max-w-3xl mx-auto px-6 text-center">
+        <div>
+          <p class="reveal font-script text-2xl text-blush flex items-center justify-center gap-2">
+            hello, world <svg class="w-5 h-5 text-rose opacity-80" fill="currentColor"><use href="#heart"/></svg>
+          </p>
+          <h1 class="reveal mt-3 font-serif text-5xl sm:text-7xl font-bold text-white leading-[1.05]" style="transition-delay:.1s">
+            I'm <span class="pink-text italic">Piyush Kumar</span>
+          </h1>
+          <p class="reveal mt-5 text-xl sm:text-2xl text-blush/90 font-serif italic h-9" style="transition-delay:.2s">
+            <span id="typed"></span><span class="text-rose">|</span>
+          </p>
+          <p class="reveal mt-6 max-w-lg mx-auto text-mist/90 leading-relaxed" style="transition-delay:.3s">
+            A first-year B.Tech CSE student who loves turning ideas into soft, clean, working software. Learning something new every single day.
+          </p>
+          <div class="reveal mt-9 flex flex-wrap justify-center gap-4" style="transition-delay:.4s">
+            <a href="#projects" class="px-7 py-3 rounded-full bg-gradient-to-r from-blush to-rose text-ink font-semibold hover:shadow-xl hover:shadow-rose/40 hover:-translate-y-0.5 transition">See my work</a>
+            <a href="#contact" class="px-7 py-3 rounded-full border border-blush/30 text-white hover:bg-blush/10 hover:border-blush/60 transition">Get in touch</a>
+          </div>
+          <div class="reveal mt-10 flex items-center justify-center gap-5 text-mist/70" style="transition-delay:.5s">
+            <a href="https://github.com/realpiyush19" target="_blank" rel="noopener" class="hover:text-rose transition" aria-label="GitHub">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/piyush-kumar-618722430" target="_blank" rel="noopener" class="hover:text-rose transition" aria-label="LinkedIn">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="mailto:contact@realpiyush.me" class="hover:text-rose transition" aria-label="Email">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider max-w-xs mx-auto"><svg class="w-4 h-4 opacity-60" fill="currentColor"><use href="#heart"/></svg></div>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-28">
+      <div class="glow w-96 h-96 bg-rose/10 top-10 right-0"></div>
+      <div class="relative max-w-6xl mx-auto px-6">
+        <p class="reveal font-script text-2xl text-rose">a little about me</p>
+        <h2 class="reveal mt-1 font-serif text-4xl sm:text-5xl font-bold text-white">Curious by <span class="pink-text italic">nature</span></h2>
+        <div class="mt-12 grid md:grid-cols-5 gap-12">
+          <div class="reveal md:col-span-3 space-y-5 leading-relaxed text-mist/90">
+            <p>I'm a B.Tech Computer Science &amp; Engineering student at the very start of my journey. I fell for tech by tinkering with code and wondering how the apps I use every day really work.</p>
+            <p>Right now I'm strengthening my fundamentals: programming, data structures and building small projects that teach me something new each time. I enjoy clean design, simple solutions and learning in public.</p>
+            <p>Outside code, you'll find me exploring new tools, watching tech videos and planning my next idea.</p>
+          </div>
+          <div class="reveal md:col-span-2 grid grid-cols-2 gap-4" style="transition-delay:.15s">
+            <div class="card rounded-3xl p-5"><svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg><p class="font-serif text-4xl font-bold pink-text counter" data-target="2">0</p><p class="mt-1 text-sm text-mist/70">Projects</p></div>
+            <div class="card rounded-3xl p-5"><svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg><p class="font-serif text-4xl font-bold pink-text">1st</p><p class="mt-1 text-sm text-mist/70">Year, B.Tech CSE</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="relative py-28 bg-panel/50 border-y border-blush/10 overflow-hidden">
+      <div class="glow w-96 h-96 bg-peach/10 -bottom-20 -left-20"></div>
+      <span class="spark" style="top:15%;right:12%;animation-delay:-1.5s"></span>
+      <span class="spark" style="bottom:18%;left:30%"></span>
+      <div class="relative max-w-6xl mx-auto px-6">
+        <p class="reveal font-script text-2xl text-rose">what I love using</p>
+        <h2 class="reveal mt-1 font-serif text-4xl sm:text-5xl font-bold text-white">My <span class="pink-text italic">skills</span></h2>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="reveal card rounded-2xl pl-5 pr-10 py-4 text-white font-medium"><svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>C</div>
+          <div class="reveal card rounded-2xl pl-5 pr-10 py-4 text-white font-medium"><svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>C++</div>
+          <div class="reveal card rounded-2xl pl-5 pr-10 py-4 text-white font-medium"><svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>English Communication</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-28">
+      <div class="glow w-96 h-96 bg-rose/10 top-40 -left-24"></div>
+      <div class="relative max-w-6xl mx-auto px-6">
+        <p class="reveal font-script text-2xl text-rose">made with care</p>
+        <h2 class="reveal mt-1 font-serif text-4xl sm:text-5xl font-bold text-white">Things I've <span class="pink-text italic">built</span></h2>
+
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article id="projectCard" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open project details" class="reveal card rounded-3xl p-7 flex flex-col cursor-pointer">
+            <svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>
+            <div class="w-12 h-12 rounded-2xl bg-sky/10 text-sky grid place-items-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold sky-text">AI Traffic Violation System</h3>
+            <p class="mt-2 text-sm text-mist/80 leading-relaxed flex-1">A traffic signal that learns from traffic to cut waiting time. It also spots red-light violations with the same camera. Made with my team at a hackathon.</p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs text-sky/80"><span>Python</span><span>·</span><span>YOLOv8</span><span>·</span><span>DQN</span></div>
+            <p class="mt-5 text-sm text-rose">View details →</p>
+          </article>
+
+          <article id="diaryCard" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Digital Diary details" class="reveal card pj-violet rounded-3xl p-7 flex flex-col cursor-pointer" style="transition-delay:.1s">
+            <svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>
+            <div class="w-12 h-12 rounded-2xl pj-icon grid place-items-center mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h6M9 13h6"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-bold pj-grad">Digital Diary</h3>
+            <p class="mt-2 text-sm text-mist/80 leading-relaxed flex-1">A live diary website with Google and email sign-in, moods, themes and page-flip. You choose who can read each entry.</p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs pj-a opacity-90"><span>JavaScript</span><span>·</span><span>Firebase</span><span>·</span><span>Netlify</span></div>
+            <p class="mt-5 text-sm pj-a">View details →</p>
+          </article>
+
+          <article class="reveal rounded-3xl p-7 flex flex-col items-center justify-center text-center border border-dashed border-blush/25" style="transition-delay:.2s">
+            <svg class="w-8 h-8 text-rose opacity-60 beat" fill="currentColor"><use href="#heart"/></svg>
+            <p class="mt-3 font-serif text-xl font-bold text-white">More coming soon</p>
+            <p class="mt-2 text-sm text-mist/70">Still learning and building. Follow along on GitHub.</p>
+            <a href="https://github.com/realpiyush19" target="_blank" rel="noopener" class="mt-5 text-sm text-rose hover:text-white transition">Visit GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-28 bg-panel/50 border-t border-blush/10 overflow-hidden">
+      <div class="glow w-[28rem] h-[28rem] bg-rose/15 -bottom-40 left-1/2 -translate-x-1/2"></div>
+      <span class="spark" style="top:20%;left:15%"></span>
+      <span class="spark" style="top:35%;right:14%;animation-delay:-1.2s"></span>
+      <div class="relative max-w-3xl mx-auto px-6">
+        <p class="reveal font-script text-2xl text-rose text-center">don't be shy</p>
+        <h2 class="reveal mt-1 font-serif text-4xl sm:text-5xl font-bold text-white text-center">Let's <span class="pink-text italic">connect</span></h2>
+        <p class="reveal mt-4 text-center text-mist/80">Have a question, an idea or an opportunity? Send me a message and I'll reply soon.</p>
+
+        <form id="contactForm" action="https://formspree.io/f/mgaklykn" method="POST" class="reveal card mt-12 rounded-3xl p-6 sm:p-9 space-y-5 hover:!translate-y-0">
+          <svg class="corner-heart" fill="currentColor"><use href="#heart"/></svg>
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block text-sm text-mist/80 mb-2">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Your name" class="w-full rounded-2xl bg-ink/70 border border-blush/15 px-4 py-3 text-white placeholder-mist/30 focus:outline-none focus:border-rose focus:ring-2 focus:ring-rose/25 transition" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm text-mist/80 mb-2">Email</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" class="w-full rounded-2xl bg-ink/70 border border-blush/15 px-4 py-3 text-white placeholder-mist/30 focus:outline-none focus:border-rose focus:ring-2 focus:ring-rose/25 transition" />
+            </div>
+          </div>
+          <div>
+            <label for="message" class="block text-sm text-mist/80 mb-2">Message</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Tell me what's on your mind..." class="w-full rounded-2xl bg-ink/70 border border-blush/15 px-4 py-3 text-white placeholder-mist/30 focus:outline-none focus:border-rose focus:ring-2 focus:ring-rose/25 transition resize-none"></textarea>
+          </div>
+          <!-- Honeypot for spam bots -->
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <button id="submitBtn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blush to-rose text-ink font-semibold hover:shadow-xl hover:shadow-rose/40 hover:-translate-y-0.5 transition disabled:opacity-60 disabled:cursor-not-allowed">Send message</button>
+          <p id="formStatus" class="text-sm text-center min-h-[1.25rem]" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="py-8 text-center text-sm text-mist/60 border-t border-blush/10">
+      <p>© <span id="year"></span> Piyush Kumar</p>
+    </footer>
+  </main>
+
+  <!-- DIARY DETAILS POPUP -->
+  <div id="diaryModal" class="pj-violet fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div id="dmBackdrop" class="absolute inset-0 bg-ink/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl pj-modal bg-panel p-6 sm:p-9">
+      <button id="dmClose" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-blush/20 text-white hover:bg-blush/10 grid place-items-center transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="font-script text-xl pj-a">learning project</p>
+      <h3 id="dmTitle" class="mt-1 font-serif text-3xl sm:text-4xl font-bold leading-tight pr-10"><span class="pj-grad">Digital Diary</span></h3>
+      <div class="mt-4 flex flex-wrap gap-2"><span class="pj-chip">Live on the web</span><span class="pj-chip">Multi-user</span><span class="pj-chip">Google &amp; email sign-in</span><span class="pj-chip">Built with AI help</span></div>
+
+            <div class="mt-7 space-y-7 text-sm sm:text-base leading-relaxed text-mist/90">
+        <div class="grid grid-cols-4 gap-2 sm:gap-3"><div class="pj-tile"><p class="font-serif text-xl sm:text-2xl font-bold pj-grad">9</p><p class="mt-1 text-xs text-mist/70">Moods</p></div><div class="pj-tile"><p class="font-serif text-xl sm:text-2xl font-bold pj-grad">11</p><p class="mt-1 text-xs text-mist/70">Themes</p></div><div class="pj-tile"><p class="font-serif text-xl sm:text-2xl font-bold pj-grad">8</p><p class="mt-1 text-xs text-mist/70">Paper styles</p></div><div class="pj-tile"><p class="font-serif text-xl sm:text-2xl font-bold pj-grad">3</p><p class="mt-1 text-xs text-mist/70">Privacy levels</p></div></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">What it is</h4><p class="mt-1">A diary website where anyone can create an account with Google or email and write online. Each entry can be private, shared with a link, or public. It is a real, live app with its own database and login, not just a design.</p></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">Key features</h4><ul class="mt-2 space-y-1.5 list-disc pl-5"><li>Google or email sign-in, with email verification. Entries written as a guest move to your account after you sign in.</li><li>Mood-based themes with soft animated decorations, such as hearts, leaves and rain.</li><li>A real diary feel: paper styles, handwriting fonts, an automatic &ldquo;Dear Diary&rdquo; and date, and a page-flip for long entries.</li><li>Sounds, PDF export and your own custom colours.</li><li>Privacy control for every entry, with a share link.</li><li>A feedback and report form in the menu.</li><li>Delete my account: removes your login and all your entries, after you confirm it is really you.</li><li>A plain-language privacy notice inside the app.</li></ul></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">Tech used</h4><div class="mt-2 flex flex-wrap gap-2"><span class="pj-chip">HTML</span><span class="pj-chip">CSS</span><span class="pj-chip">JavaScript</span><span class="pj-chip">Firebase Authentication</span><span class="pj-chip">Cloud Firestore</span><span class="pj-chip">Security rules</span><span class="pj-chip">Netlify</span><span class="pj-chip">Web Audio API</span><span class="pj-chip">Formspree</span></div></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">What I did</h4><ul class="mt-2 space-y-1.5 list-disc pl-5"><li>Planned the idea and every feature, then improved it step by step with feedback.</li><li>Set up the Firebase project myself: Google and email sign-in with verification, the database, the security rules and the allowed domains.</li><li>Deployed the site on Netlify and connected it to the login system.</li><li>Tested it on a real phone, in normal and private (incognito) mode. I sent screenshots of every bug I found, such as buttons whose text disappeared in the dark theme and text that jumped during a page flip.</li><li>Added account deletion and a privacy notice, and tested that deleting an account also removes its entries from the database.</li><li>Made it safer after testing: a confirmation before delete, long random share links that cannot be guessed, and limits on what the database accepts.</li><li>The code was written with AI help. I directed the work and learned how each part fits together.</li></ul></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">What I learned</h4><ul class="mt-2 space-y-1.5 list-disc pl-5"><li>How a website goes live, and why a new site address must also be approved in the login system.</li><li>How Google and email sign-in work behind the scenes, including email verification.</li><li>What a NoSQL database is: collections, documents and fields.</li><li>How security rules protect data on the server. Only the owner can edit an entry, and private entries are blocked for everyone else.</li><li>How to find a problem from an error message or a screenshot, and fix one small thing at a time.</li></ul></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">What I am building next</h4><ul class="mt-2 space-y-1.5 list-disc pl-5"><li>Improve it with the feedback I get from people who use it.</li><li>Use new technologies as I learn them to make it better.</li><li>As my skills grow, read and understand the code myself, then change it, customise it and add features on my own.</li><li>An Explore page that lists public entries.</li><li>Saving the chosen theme with each entry, so shared pages look the same for readers.</li><li>Automatic deployment from GitHub, so every update goes live in one step.</li></ul></div>
+        <div><h4 class="font-serif text-lg font-bold pj-a">Skills I used</h4><div class="mt-2 flex flex-wrap gap-2"><span class="pj-chip">Product thinking</span><span class="pj-chip">Web basics</span><span class="pj-chip">Cloud setup</span><span class="pj-chip">Testing and bug reporting</span><span class="pj-chip">Problem solving</span><span class="pj-chip">Working with AI tools</span></div></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href="https://livediary.netlify.app" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full pj-btn">View website ↗</a>
+        <span class="text-xs text-mist/60">Sign in with Google or your email. Entries are private by default.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAILS POPUP -->
+  <div id="projectModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div id="pmBackdrop" class="absolute inset-0 bg-ink/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-sky/20 bg-panel p-6 sm:p-9 shadow-2xl shadow-sky/10">
+      <button id="pmClose" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-blush/20 text-white hover:bg-blush/10 grid place-items-center transition" aria-label="Close">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="font-script text-xl text-rose">hackathon project</p>
+      <h3 id="pmTitle" class="mt-1 font-serif text-3xl sm:text-4xl font-bold leading-tight pr-10"><span class="sky-text">AI Traffic Violation System</span></h3>
+      <div class="mt-4 flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Colossal-a-Pitch</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">AVINYA 2026</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">8-hour offline round</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Team of 4</span></div>
+
+      <div class="mt-7 space-y-7 text-sm sm:text-base leading-relaxed text-mist/90">
+        <div><h4 class="font-serif text-lg font-bold text-sky">The problem</h4><p class="mt-1">Traffic lights with a fixed timer cannot react to real traffic. This leads to long queues, wasted green time and engines idling for no reason.</p></div>
+        <div><h4 class="font-serif text-lg font-bold text-sky">Our idea</h4><p class="mt-1">Our idea is a signal that learns. A Deep Q-Network (DQN) agent watches the junction and picks the signal phase that cuts waiting time. YOLO reads the feed from cameras that are already installed, so no new road sensors are needed. The same camera also spots vehicles that cross the stop line on red, reads the number plate and saves the time, plate and a photo for a human to review.</p></div>
+        <div>
+          <h4 class="font-serif text-lg font-bold text-sky">Results</h4>
+          <div class="mt-3 grid grid-cols-3 gap-3"><div class="rounded-2xl border border-sky/20 bg-sky/[0.06] p-3 text-center"><p class="font-serif text-xl sm:text-2xl font-bold sky-text whitespace-nowrap px-1">20.3 s</p><p class="mt-1 text-xs text-mist/70">Fixed timer wait</p></div><div class="rounded-2xl border border-sky/20 bg-sky/[0.06] p-3 text-center"><p class="font-serif text-xl sm:text-2xl font-bold sky-text whitespace-nowrap px-1">4.5 s</p><p class="mt-1 text-xs text-mist/70">Our DQN wait</p></div><div class="rounded-2xl border border-sky/20 bg-sky/[0.06] p-3 text-center"><p class="font-serif text-xl sm:text-2xl font-bold sky-text whitespace-nowrap px-1">~78%</p><p class="mt-1 text-xs text-mist/70">Less waiting</p></div></div>
+          <p class="mt-3 text-xs text-mist/60">Tested only in simulation (SUMO) on the same traffic over 10 test runs. The DQN won all 10. A memory layer that lets each junction remember its own rush hours is planned next.</p>
+        </div>
+        <div><h4 class="font-serif text-lg font-bold text-sky">Tech used</h4><div class="mt-2 flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Python</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">PyTorch</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">DQN</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">YOLOv8</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">OpenCV</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">SUMO</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">TraCI</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Number plate OCR</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">NumPy</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Matplotlib</span></div></div>
+        <div><h4 class="font-serif text-lg font-bold text-sky">My role</h4><p class="mt-1">I was a co-lead of our team, Brochacho Labs. I came up with the idea and led the research: how the system should work, which tools to use and how the learning, camera and violation parts fit together. The code was written with the help of AI tools, so my focus was the idea, research and planning.</p></div>
+        <div><h4 class="font-serif text-lg font-bold text-sky">Skills I used</h4><div class="mt-2 flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Research</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Problem solving</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Team leadership</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Time management</span><span class="px-3 py-1 rounded-full border border-sky/25 bg-sky/10 text-sky text-xs">Working with AI tools</span></div></div>
+        <div><h4 class="font-serif text-lg font-bold text-sky">What I learned</h4><p class="mt-1">This was my first hackathon. More than 1,600 teams took part. Our idea was selected for the 8-hour offline round. I learned how to turn a real problem into a clear idea, how to work with a team under a time limit and why a good plan matters.</p></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href="https://github.com/nileshhww/Ai-traffic-violation-system" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-blush to-rose text-ink font-semibold hover:shadow-lg hover:shadow-rose/40 transition">View code ↗</a>
+        <span class="text-xs text-mist/60">The code is in our team repository on GitHub.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const menu = document.getElementById('mobileMenu');
+    document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+    // Floating hearts and stars (few and soft)
+    const rain = document.getElementById('hearts');
+    const tints = ['text-blush', 'text-rose', 'text-peach'];
+    const items = [...Array(6).fill('heart'), ...Array(5).fill('star')];
+    items.forEach((kind, i) => {
+      const h = document.createElement('span');
+      const size = kind === 'heart' ? 14 + Math.random() * 14 : 10 + Math.random() * 12;
+      h.className = 'fheart ' + tints[i % tints.length];
+      h.style.left = (5 + Math.random() * 90) + '%';
+      h.style.width = h.style.height = size + 'px';
+      h.style.setProperty('--o', kind === 'heart' ? '.16' : '.24');
+      h.style.animationDuration = (20 + Math.random() * 18) + 's';
+      h.style.animationDelay = (-Math.random() * 36) + 's';
+      h.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor"><use href="#' + kind + '"/></svg>';
+      rain.appendChild(h);
+    });
+
+    // Cursor light (desktop only)
+    const glow = document.getElementById('cursorGlow');
+    if (window.matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('mousemove', e => { glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; });
+    } else { glow.style.display = 'none'; }
+
+    // Typing effect
+    const phrases = ['CSE Student', 'Aspiring Developer', 'Problem Solver', 'Lifelong Learner'];
+    const typed = document.getElementById('typed');
+    let p = 0, c = 0, del = false;
+    (function type() {
+      const word = phrases[p];
+      typed.textContent = word.slice(0, c);
+      if (!del && c < word.length) { c++; setTimeout(type, 90); }
+      else if (!del) { del = true; setTimeout(type, 1500); }
+      else if (c > 0) { c--; setTimeout(type, 45); }
+      else { del = false; p = (p + 1) % phrases.length; setTimeout(type, 300); }
+    })();
+
+    // Scroll reveal + skill bars + counters
+    const animateCounter = el => {
+      const target = +el.dataset.target, suffix = el.dataset.suffix || '';
+      let n = 0; const step = Math.max(1, Math.ceil(target / 40));
+      const t = setInterval(() => { n = Math.min(target, n + step); el.textContent = n + suffix; if (n >= target) clearInterval(t); }, 35);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('show');
+        e.target.querySelectorAll('[data-w]').forEach(b => b.style.width = b.dataset.w);
+        e.target.querySelectorAll('.counter').forEach(animateCounter);
+        if (e.target.classList.contains('counter')) animateCounter(e.target);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Project details popups (one helper for every project card)
+    function setupPopup(cardId, modalId, closeId, backdropId) {
+      const card = document.getElementById(cardId), modal = document.getElementById(modalId);
+      const open = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); document.body.style.overflow = 'hidden'; document.getElementById(closeId).focus(); };
+      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); document.body.style.overflow = ''; card.focus(); };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      document.getElementById(closeId).addEventListener('click', close);
+      document.getElementById(backdropId).addEventListener('click', close);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) close(); });
+    }
+    setupPopup('projectCard', 'projectModal', 'pmClose', 'pmBackdrop');
+    setupPopup('diaryCard', 'diaryModal', 'dmClose', 'dmBackdrop');
+
+    // Active nav link highlight
+    const links = document.querySelectorAll('.nav-link');
+    const sections = [...document.querySelectorAll('section[id]')];
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 140;
+      const current = sections.filter(s => s.offsetTop <= y).pop();
+      links.forEach(l => l.classList.toggle('active', current && l.getAttribute('href') === '#' + current.id));
+    });
+
+    // Formspree submit (AJAX)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const btn = document.getElementById('submitBtn');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = 'Sending...';
+      status.className = 'text-sm text-center min-h-[1.25rem] text-mist/70'; status.textContent = '';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (res.ok) {
+          status.className = 'text-sm text-center min-h-[1.25rem] text-blush';
+          status.textContent = "Thank you! Your message was sent. I'll reply soon.";
+          form.reset();
+        } else { throw new Error('failed'); }
+      } catch (err) {
+        status.className = 'text-sm text-center min-h-[1.25rem] text-red-300';
+        status.textContent = 'Something went wrong. Please try again or email me directly.';
+      } finally { btn.disabled = false; btn.textContent = 'Send message'; }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
